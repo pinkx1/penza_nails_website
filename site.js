@@ -1,5 +1,72 @@
-const images=["assets/nails-01.jpg","assets/nails-02.jpg","assets/nails-03.jpg","assets/nails-04.jpg","assets/nails-05.jpg","assets/nails-06.jpg","assets/nails-07.jpg","assets/nails-08.jpg","assets/nails-09.jpg","assets/nails-10.jpg","assets/nails-11.jpg","assets/nails-12.jpg","assets/nails-13.jpg","assets/nails-14.jpg"],person='assets/vika.png',q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const person='assets/vika.png',q=s=>document.querySelector(s)
 q('#self').setAttribute('href',person);q('#pendant').setAttribute('href',person)
+// The full portfolio is already in the HTML. Filters only rearrange existing cards.
+const gallery = q('#works')
+async function setupGallery() {
+  let grid = gallery.querySelector('.spread')
+  // A cached page from before the static gallery has an empty .tiles container.
+  if (!grid) {
+    const response = await fetch('index.html', {cache:'reload'})
+    if (!response.ok) return
+    const page = new DOMParser().parseFromString(await response.text(), 'text/html')
+    grid = page.querySelector('#works .spread')
+    if (!grid) return
+    gallery.querySelector('.tiles').append(grid)
+  }
+  const filters = gallery.querySelector('.filters')
+  const collection = [...grid.children]
+  const cards = new Map([...grid.querySelectorAll('[data-art]')].map(el => [Number(el.dataset.art), el]))
+  const groups = [
+    ['Все', 'nails-collection', []],
+    ['Стилеты', 'nails-three', [10, 4, 7, 2, 13, 5]],
+    ['Квадрат', 'nails-three', [1, 8, 9, 11, 3, 12]],
+    ['Короткие', 'nails-pair', [6, 14]]
+  ]
+  function wrap(className, items) {
+    const box = document.createElement('div')
+    box.className = className
+    box.append(...items)
+    return box
+  }
+  const lastPair = grid.querySelector('.last-pair')
+  const tail = [...lastPair.children]
+  function filterWorks(i) {
+    const [, layout, ids] = groups[i]
+    const visible = ids.map(id => cards.get(id))
+    if (i === 0) {
+      lastPair.replaceChildren(...tail)
+      grid.replaceChildren(...collection)
+    } else if (i === 2) {
+      // The final landscape shot shares the last row with two portrait shots.
+      const pair = wrap('last-pair', visible.splice(-2))
+      grid.replaceChildren(...visible.slice(0,3), wrap('last-row', [visible[3], pair]))
+    } else {
+      grid.replaceChildren(...visible)
+    }
+    grid.className = 'spread ' + layout
+    Array.from(filters.children).forEach((button, index) => button.setAttribute('aria-pressed', index === i))
+  }
+  groups.forEach(([label], index) => {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.textContent = label
+    button.setAttribute('aria-pressed', index === 0)
+    button.addEventListener('click', () => filterWorks(index))
+    filters.append(button)
+  })
+}
+setupGallery().catch(error => console.warn('Не удалось обновить каталог', error))
+
+let touched
+gallery.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='mouse')return
+ const el=e.target.closest('.sample')
+ if(!el)return
+ clearTimeout(touched)
+ el.classList.add('lit')
+ touched=setTimeout(()=>gallery.querySelectorAll('.lit').forEach(k=>k.classList.remove('lit')),750)
+})
+
 const studio = document.getElementById('studio')
 const pieces = studio.querySelectorAll('.studio-pics button')
 const fixedStudio = matchMedia('(max-width: 740px), (hover: none) and (pointer: coarse)')
@@ -49,8 +116,12 @@ function updateStudioMode() {
     else button.setAttribute('aria-describedby', 'photo-tip')
   })
 }
+function onStudioChange(handler) {
+  if (fixedStudio.addEventListener) fixedStudio.addEventListener('change', handler)
+  else fixedStudio.addListener(handler)
+}
 updateStudioMode()
-fixedStudio.addEventListener('change', updateStudioMode)
+onStudioChange(updateStudioMode)
 
 pieces.forEach(button => {
   const isPhoto = button.hasAttribute('data-pic')
@@ -144,60 +215,10 @@ pieces.forEach(button => {
     moved = false
     place(0, 0)
   }
-  fixedStudio.addEventListener('change', resetPosition)
-  new ResizeObserver(resetPosition).observe(studio)
+  onStudioChange(resetPosition)
+  if (window.ResizeObserver) new ResizeObserver(resetPosition).observe(studio)
+  else window.addEventListener('resize', resetPosition)
 })
-
-const works=[
- ['Чёрное кружево','Тонкая сетка и цветы на серебристом квадрате'],
- ['Лаймовая дымка','Полупрозрачные стилеты с белой паутинкой'],
- ['Золотой рельеф','Объёмные узоры на прозрачной основе'],
- ['Вишнёвое пламя','Бордовый градиент и серебряный огонь'],
- ['Жемчужный блик','Розовые стилеты с золотистым переливом'],
- ['Полевые цветы','Пастельные цветы на коротких ногтях'],
- ['Золото и гранат','Красные камни, золотые цепочки и белый френч'],
- ['Портрет Кали','Роспись на двух ногтях и золотые бусины'],
- ['Красное стекло','Прозрачный квадрат с алыми кончиками'],
- ['Ледяные стилеты','Сиреневые переливы на прозрачной длине'],
- ['Чёрный хром','Серебристые блики и объёмные звёзды'],
- ['Мята с шипами','Длинный квадрат с шипами по краям'],
- ['Лунный свет','Молочные стилеты с серебристой дымкой'],
- ['Розовый нюд','Короткие ногти с полупрозрачным покрытием']
-]
-const tags=['Все','Стилеты','Квадрат','Короткие']
-const seq=[1,10,8,4,11,7,9,5,13,3,6,14,2,12]
-const sets=[seq,[10,4,7,2,13,5],[1,8,9,11,3,12],[6,14]]
-const tag=n=>sets[3].includes(n)?'Короткие':sets[2].includes(n)?'Квадрат':'Стилеты'
-const entry=n=>{
- const [name,desc]=works[n-1],num=String(seq.indexOf(n)+1).padStart(3,'0')
- return '<figure class="sample" data-art="'+n+'"><div class="shot"><img loading="lazy" src="'+images[n-1]+'" draggable="false" alt="'+desc+'"></div><figcaption><span class="serial">'+num+'</span><span class="workname">'+name+'</span><span class="tip">'+tag(n)+'</span></figcaption></figure>'
-}
-q('.filters').innerHTML=tags.map((s,i)=>'<button type="button" data-set="'+i+'">'+s+'</button>').join('')
-function draw(i){
- const ids=sets[i],box=q('.tiles')
- const layout=['nails-collection','nails-three','nails-three','nails-pair'][i]
- const cards=ids.map(entry)
- if(i===0||i===2){
-  const pair='<div class="last-pair">'+cards.splice(-2).join('')+'</div>'
-  cards.push(i===2?'<div class="last-row">'+cards.pop()+pair+'</div>':pair)
- }
- box.innerHTML='<div class="spread '+layout+'">'+cards.join('')+'</div>'
- all('.filters button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
-}
-draw(0)
-q('.filters').onclick=e=>{const t=e.target.closest('[data-set]');if(t)draw(+t.dataset.set)}
-const gallery=q('#works')
-let touched
-gallery.addEventListener('pointerdown',e=>{
- if(e.pointerType==='mouse')return
- const el=e.target.closest('.sample')
- if(!el)return
- clearTimeout(touched)
- el.classList.add('lit')
- touched=setTimeout(()=>gallery.querySelectorAll('.lit').forEach(k=>k.classList.remove('lit')),750)
-})
-
-
 
 document.addEventListener('click',event=>{
  const a=event.target.closest('a[href^="#"]')

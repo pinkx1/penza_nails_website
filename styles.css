@@ -586,7 +586,7 @@ body[data-scene="8"] main #works{
  position:relative;padding:0;background:var(--paper-bg);color:var(--paper-ink);
  border-top:1px solid var(--rule);font-family:Onest,sans-serif
 }
-body[data-scene="8"] main #works[data-theme=blue]{--paper-ink:#12175f;--paper-bg:#e9efff;--hot:#12175f;--rule:#343c88}
+body[data-scene="8"] main #works[data-theme=blue]{--paper-ink:#12175f;--paper-bg:var(--paper);--hot:#12175f;--rule:#343c88}
 #works .indexTitle{padding:1.5cqw 1.6cqw;display:flex;align-items:end;justify-content:space-between;gap:2cqw;border-bottom:1px solid var(--rule)}
 body[data-scene="8"] main #works h2{color:var(--paper-ink);text-transform:uppercase;font:normal 7.6cqw/.97 Impact,"Arial Narrow",Onest,sans-serif;letter-spacing:-.035em;display:flex;align-items:center}
 #works .indexTitle img{display:none}
@@ -679,17 +679,17 @@ body[data-scene="8"] main #works[data-theme=blue] .filters button[aria-pressed=f
 body[data-scene="8"] main #works[data-theme=blue] .tiles{position:relative;background:var(--paper-bg)}
 body[data-scene="8"] main #works[data-theme=blue] .indexTitle:before,body[data-scene="8"] main #works[data-theme=blue] .indexTitle:after,body[data-scene="8"] main #works[data-theme=blue]:before,body[data-scene="8"] main #works[data-theme=blue]:after,body[data-scene="8"] main #works[data-theme=blue] h2:before,body[data-scene="8"] main #works[data-theme=blue] h2:after{pointer-events:none}
 /* 4 */
-body[data-scene="8"] main #works[data-theme=blue]{--head:4cqw;--gap:2.2cqw;padding-top:4cqw;background:linear-gradient(transparent 5cqw,#f5f7ff 5cqw)}
+body[data-scene="8"] main #works[data-theme=blue]{--head:4cqw;--gap:2.2cqw;padding-top:4cqw;background:linear-gradient(transparent 5cqw,var(--paper-bg) 5cqw)}
 body[data-scene="8"] main #works[data-theme=blue]:before,body[data-scene="8"] main #works[data-theme=blue]:after{content:"";position:absolute;inset:-1.8cqw 0 auto;height:7.27cqw;clip-path:inset(5% 0 0)}
-body[data-scene="8"] main #works[data-theme=blue]:before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1500 109' preserveAspectRatio='none'%3E%3Cpath fill='%23f5f7ff' d='M-10 46 C363 -42 881 170 1510 16 V112 H-10Z'/%3E%3C/svg%3E") center/100% 100%}
+body[data-scene="8"] main #works[data-theme=blue]:before{background:var(--paper-bg);--wave-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1500 109' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M-10 46 C363 -42 881 170 1510 16 V112 H-10Z'/%3E%3C/svg%3E") center/100% 100%;-webkit-mask:var(--wave-mask);mask:var(--wave-mask)}
 body[data-scene="8"] main #works[data-theme=blue]:after{background:url("assets/wave.webp") center/100% 100%;filter:drop-shadow(0 1px 0 #181956) drop-shadow(0 .28cqw .4cqw #12248155)}
 body[data-scene="8"] main #works[data-theme=blue] h2:after{content:'';width:1.15em;height:1.15em;background:var(--star) center/contain no-repeat;margin-left:.33em;transform:rotate(10deg)}
-body[data-scene="8"] main #works[data-theme=blue] .filters button[aria-pressed=false]{background:#e3ebff}
+body[data-scene="8"] main #works[data-theme=blue] .filters button[aria-pressed=false]{background:#d8dff9}
 @media(max-width:760px){body[data-scene="8"] main #works[data-theme=blue]{--head:9cqw;--inset:5cqw;--gap:6cqw}
  body[data-scene="8"] main #works[data-theme=blue] .indexTitle{align-items:flex-start;gap:4.6cqw;padding:var(--gap) var(--inset)}
  body[data-scene="8"] main #works[data-theme=blue] .filters{align-self:stretch;justify-content:space-between;gap:1cqw;width:100%}
  body[data-scene="8"] main #works[data-theme=blue] .filters button{font-size:clamp(12px,3.84cqw,20px);min-height:clamp(36px,9.9cqw,52px);padding:0 .58em;flex:auto}
- body[data-scene="8"] main #works[data-theme=blue]{--head:8.9cqw;--inset:5cqw;padding-top:8cqw;background:linear-gradient(transparent 9cqw,#f5f7ff 9cqw)}
+ body[data-scene="8"] main #works[data-theme=blue]{--head:8.9cqw;--inset:5cqw;padding-top:8cqw;background:linear-gradient(transparent 9cqw,var(--paper-bg) 9cqw)}
  body[data-scene="8"] main #works[data-theme=blue]:before,body[data-scene="8"] main #works[data-theme=blue]:after{top:-3cqw;height:13cqw}
  body[data-scene="8"] main #works[data-theme=blue] .indexTitle{padding-top:3cqw}
  }
