@@ -10,6 +10,7 @@
 </head>
 <body data-scene="8"><svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none"><defs><filter id="water" x="-30%" y="-110%" width="160%" height="320%"><feTurbulence type="turbulence" baseFrequency=".008" numOctaves="2" result="waves"/><feDisplacementMap in="SourceGraphic" in2="waves" scale="77" xChannelSelector="A" yChannelSelector="A"/></filter></defs></svg>
 <main>
+<div class="page">
 <div class="stage" id="start">
 <header class="head9">
 <div class="floating"><span class="pane" aria-hidden="true"></span><a class="sign" href="#start" aria-label="Joffe Nails, наверх"><img src="assets/star.webp" alt=""></a>
@@ -28,10 +29,10 @@
 <div class="filters" role="group" aria-label="Форма ногтей"></div></div>
 <div class="tiles"></div></section>
 <section id="prices" class="rates" aria-label="Услуги и цены">
+<img class="flower" src="assets/flower.webp" alt="">
 <div class="night">
 <div class="banner">
 <h2><img src="assets/prices.webp" alt="Цены"></h2>
-<img class="flower" src="assets/flower.webp" alt="">
 <img class="drop" src="assets/orb.webp" alt="">
 <img class="glint" src="assets/star.webp" alt="">
 </div>
@@ -78,7 +79,7 @@
 <div class="copy"><h2>Привет, я Вика!</h2><p>Люблю серебро, острые кончики и детали, которые хочется разглядывать вблизи. Делаю маникюр и наращивание в Пензе.</p></div></section>
 <section id="studio" aria-labelledby="studio-title">
   <div class="studio-pics">
-    <button type="button" class="desk" data-pic="0" data-label="Рабочее место" aria-label="Увеличить фото. Маникюрный стол в студии Holly Bay"><img src="assets/desk.jpg" alt="Маникюрный стол в студии Holly Bay" loading="lazy"></button>
+    <button type="button" class="desk" data-pic="0" data-label="Рабочее место" aria-label="Увеличить фото. Маникюрный стол в студии Holly Bay" aria-describedby="photo-tip"><img src="assets/desk.jpg" alt="Маникюрный стол в студии Holly Bay" loading="lazy" draggable="false"></button>
     <img class="silver-star" src="assets/star.webp" alt="">
   </div>
   <div class="visit-copy">
@@ -90,17 +91,19 @@
     <div class="go"><a class="button" href="https://t.me/vjoffe" target="_blank" rel="noopener noreferrer">Записаться</a></div>
   </div>
   <div class="studio-pics">
-    <button type="button" class="building" data-pic="2" data-label="Здание" aria-label="Увеличить фото. Бизнес-центр «Кинг» на проспекте Строителей, 1М"><img src="assets/building.jpg" alt="Бизнес-центр «Кинг» на проспекте Строителей, 1М" loading="lazy"></button>
-    <button type="button" class="lobby" data-pic="1" data-label="Ресепшен" aria-label="Увеличить фото. Ресепшен студии Holly Bay"><img src="assets/lobby.jpg" alt="Ресепшен студии Holly Bay" loading="lazy"></button>
+    <button type="button" class="lobby" data-pic="1" data-label="Ресепшен" aria-label="Увеличить фото. Ресепшен студии Holly Bay" aria-describedby="photo-tip"><img src="assets/lobby.jpg" alt="Ресепшен студии Holly Bay" loading="lazy" draggable="false"></button>
   </div>
 </section>
+<span id="photo-tip" hidden>Перетащите фото или переместите его стрелками. Клавиша Home вернёт фото на место.</span>
 <dialog class="visit-gallery" aria-label="Фотографии студии">
   <button type="button" class="v-close" aria-label="Закрыть">×</button>
   <img alt="">
   <div><button type="button" aria-label="Предыдущее фото">‹</button><span aria-live="polite"></span><button type="button" aria-label="Следующее фото">›</button></div>
 </dialog>
 <footer>
-<div class="brandBig"><img src="assets/footer-logo.webp" alt="Joffe Nails"><img class="jewel1" src="assets/star.webp" alt=""></div></footer></main>
+<div class="brandBig"><img src="assets/footer-logo.webp" alt="Joffe Nails"><img class="jewel1" src="assets/star.webp" alt=""></div></footer>
+</div>
+</main>
 <script src="site.js"></script>
 </body>
 </html>

@@ -16,7 +16,79 @@ function showPhoto(n) {
   viewer.querySelector('span').textContent = button.dataset.label + ' · ' + (currentPhoto + 1) + ' / ' + photos.length
   if (!viewer.open) viewer.showModal()
 }
-photos.forEach((button, i) => button.addEventListener('click', () => showPhoto(i)))
+// Translate the wrapper so the star travels with the print and its tilt stays intact.
+photos.forEach((button, i) => {
+  const frame = button.parentElement
+  let x = 0, y = 0, drag = null, moved = false
+  function place(left, top) {
+    x = left
+    y = top
+    frame.style.translate = x + 'px ' + y + 'px'
+  }
+  function bounds() {
+    const rect = button.getBoundingClientRect()
+    const area = studio.getBoundingClientRect()
+    return {
+      left: x + area.left - rect.left,
+      right: x + area.right - rect.right,
+      top: y + q('#bio').getBoundingClientRect().top - rect.top,
+      bottom: y + area.bottom - rect.bottom
+    }
+  }
+  function move(left, top, limits) {
+    place(Math.max(limits.left, Math.min(limits.right, left)),
+          Math.max(limits.top, Math.min(limits.bottom, top)))
+  }
+  function finish(cancel) {
+    if (!drag) return
+    frame.classList.remove('moving')
+    // Keep the address, booking link and both photos reachable.
+    const rect = button.getBoundingClientRect()
+    const blocked = [...studio.querySelectorAll('a, [data-pic]')].some(el => {
+      if (el === button) return false
+      const target = el.getBoundingClientRect()
+      const cx = target.left + target.width / 2, cy = target.top + target.height / 2
+      return cx > rect.left && cx < rect.right && cy > rect.top && cy < rect.bottom
+    })
+    if (cancel || blocked) place(drag.x, drag.y)
+    drag = null
+  }
+  button.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0 || drag) return
+    moved = false
+    drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, x, y, limits: bounds() }
+    button.setPointerCapture(e.pointerId)
+  })
+  button.addEventListener('pointermove', e => {
+    if (drag?.id !== e.pointerId) return
+    const dx = e.clientX - drag.startX, dy = e.clientY - drag.startY
+    if (!moved && Math.hypot(dx, dy) < 6) return
+    moved = true
+    frame.classList.add('moving')
+    move(drag.x + dx, drag.y + dy, drag.limits)
+  })
+  button.addEventListener('pointerup', e => {
+    if (e.pointerId !== drag?.id) return
+    finish(false)
+    if (!moved && e.pointerType === 'touch') showPhoto(i)
+  })
+  button.addEventListener('lostpointercapture', e => { if (e.pointerId === drag?.id) finish(true) })
+  button.addEventListener('click', e => {
+    if (!viewer.open && (!moved || e.detail === 0)) showPhoto(i)
+    moved = false
+  })
+  button.addEventListener('keydown', e => {
+    if (e.key === 'Escape') finish(true)
+    if (e.key === 'Home') { e.preventDefault(); place(0, 0); return }
+    const delta = {ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
+    if (!delta || drag) return
+    e.preventDefault()
+    drag = {x, y}
+    move(x + delta[0]*16, y + delta[1]*16, bounds())
+    finish(false)
+  })
+  new ResizeObserver(() => { finish(true); place(0, 0) }).observe(studio)
+})
 previousPhoto.onclick = () => showPhoto(currentPhoto - 1)
 nextPhoto.onclick = () => showPhoto(currentPhoto + 1)
 closePhoto.onclick = () => viewer.close()
