@@ -1,29 +1,51 @@
 const images=["assets/nails-01.jpg","assets/nails-02.jpg","assets/nails-03.jpg","assets/nails-04.jpg","assets/nails-05.jpg","assets/nails-06.jpg","assets/nails-07.jpg","assets/nails-08.jpg","assets/nails-09.jpg","assets/nails-10.jpg","assets/nails-11.jpg","assets/nails-12.jpg","assets/nails-13.jpg","assets/nails-14.jpg"],person='assets/vika.png',q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 q('#self').setAttribute('href',person);q('#pendant').setAttribute('href',person)
 const studio = document.getElementById('studio')
-const photos = [...studio.querySelectorAll('[data-pic]')].sort((a,b)=>a.dataset.pic-b.dataset.pic)
-const viewer = document.querySelector('.visit-gallery')
-const [closePhoto, previousPhoto, nextPhoto] = viewer.querySelectorAll('button')
-const picture = viewer.querySelector('img')
-let currentPhoto = 0
+const pieces = studio.querySelectorAll('.studio-pics button')
+let enlarged = null
 
-function showPhoto(n) {
-  currentPhoto = (n + photos.length) % photos.length
-  const button = photos[currentPhoto]
-  const source = button.querySelector('img')
-  picture.src = source.src
-  picture.alt = source.alt
-  viewer.querySelector('span').textContent = button.dataset.label + ' · ' + (currentPhoto + 1) + ' / ' + photos.length
-  if (!viewer.open) viewer.showModal()
+function shrinkPhoto() {
+  if (!enlarged) return
+  enlarged.setAttribute('aria-pressed', 'false')
+  enlarged = null
 }
-// Translate the wrapper so the star travels with the print and its tilt stays intact.
-photos.forEach((button, i) => {
-  const frame = button.parentElement
+
+function toggleZoom(photo) {
+  if (photo === enlarged) return shrinkPhoto()
+  shrinkPhoto()
+  // Measure the tilted print at its resting size, including any drag offset.
+  photo.getAnimations().forEach(animation => animation.finish())
+  const rect = photo.getBoundingClientRect()
+  const width = document.documentElement.clientWidth
+  const height = window.innerHeight
+  const scale = Math.min(3.2, width * .92 / rect.width, height * .9 / rect.height)
+  function shift(center, size, limit) {
+    const margin = size * scale / 2 + 10
+    return Math.min(limit - margin, Math.max(margin, center)) - center
+  }
+  photo.style.setProperty('--zoom', scale)
+  photo.style.setProperty('--zoom-x', shift(rect.left + rect.width / 2, rect.width, width) + 'px')
+  photo.style.setProperty('--zoom-y', shift(rect.top + rect.height / 2, rect.height, height) + 'px')
+  enlarged = photo
+  photo.setAttribute('aria-pressed', 'true')
+}
+
+function dismissOutside(event) {
+  if (enlarged && !enlarged.contains(event.target)) shrinkPhoto()
+}
+document.addEventListener('pointerdown', dismissOutside)
+document.addEventListener('focusin', dismissOutside)
+document.addEventListener('keydown', e => { if (e.key === 'Escape') shrinkPhoto() })
+window.addEventListener('resize', shrinkPhoto)
+window.addEventListener('scroll', shrinkPhoto, {passive:true})
+
+pieces.forEach(button => {
+  const isPhoto = button.hasAttribute('data-pic')
   let x = 0, y = 0, drag = null, moved = false
   function place(left, top) {
     x = left
     y = top
-    frame.style.translate = x + 'px ' + y + 'px'
+    button.style.translate = x + 'px ' + y + 'px'
   }
   function bounds() {
     const rect = button.getBoundingClientRect()
@@ -41,7 +63,7 @@ photos.forEach((button, i) => {
   }
   function finish(cancel) {
     if (!drag) return
-    frame.classList.remove('moving')
+    button.classList.remove('moving')
     // Keep the address, booking link and both photos reachable.
     const rect = button.getBoundingClientRect()
     const blocked = [...studio.querySelectorAll('a, [data-pic]')].some(el => {
@@ -64,21 +86,26 @@ photos.forEach((button, i) => {
     const dx = e.clientX - drag.startX, dy = e.clientY - drag.startY
     if (!moved && Math.hypot(dx, dy) < 6) return
     moved = true
-    frame.classList.add('moving')
+    if (button === enlarged) return
+    button.classList.add('moving')
     move(drag.x + dx, drag.y + dy, drag.limits)
   })
   button.addEventListener('pointerup', e => {
     if (e.pointerId !== drag?.id) return
     finish(false)
-    if (!moved && e.pointerType === 'touch') showPhoto(i)
+    if (isPhoto && !moved && e.pointerType === 'touch') {
+      toggleZoom(button)
+      moved = true // Ignore the browser's follow-up click.
+    }
   })
   button.addEventListener('lostpointercapture', e => { if (e.pointerId === drag?.id) finish(true) })
   button.addEventListener('click', e => {
-    if (!viewer.open && (!moved || e.detail === 0)) showPhoto(i)
+    if (isPhoto && (!moved || e.detail === 0)) toggleZoom(button)
     moved = false
   })
   button.addEventListener('keydown', e => {
     if (e.key === 'Escape') finish(true)
+    if (button === enlarged) return
     if (e.key === 'Home') { e.preventDefault(); place(0, 0); return }
     const delta = {ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
     if (!delta || drag) return
@@ -89,26 +116,6 @@ photos.forEach((button, i) => {
   })
   new ResizeObserver(() => { finish(true); place(0, 0) }).observe(studio)
 })
-previousPhoto.onclick = () => showPhoto(currentPhoto - 1)
-nextPhoto.onclick = () => showPhoto(currentPhoto + 1)
-closePhoto.onclick = () => viewer.close()
-viewer.onclick = e => { if(e.target === viewer) viewer.close() }
-viewer.onkeydown = e => {
-  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-    e.preventDefault()
-    showPhoto(currentPhoto + (e.key === 'ArrowRight' ? 1 : -1))
-  }
-}
-let swipeStart = null
-picture.addEventListener('touchstart', e => { swipeStart = e.touches[0] }, {passive:true})
-picture.addEventListener('touchend', e => {
-  if (!swipeStart) return
-  const dx = e.changedTouches[0].clientX - swipeStart.clientX
-  const dy = e.changedTouches[0].clientY - swipeStart.clientY
-  if (Math.abs(dx)>42 && Math.abs(dy)<Math.abs(dx)*.7) showPhoto(currentPhoto + (dx<0?1:-1))
-  swipeStart = null
-}, {passive:true})
-
 
 const works=[
  ['Чёрное кружево','Тонкая сетка и цветы на серебристом квадрате'],

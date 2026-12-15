@@ -79,8 +79,8 @@
 <div class="copy"><h2>Привет, я Вика!</h2><p>Люблю серебро, острые кончики и детали, которые хочется разглядывать вблизи. Делаю маникюр и наращивание в Пензе.</p></div></section>
 <section id="studio" aria-labelledby="studio-title">
   <div class="studio-pics">
-    <button type="button" class="desk" data-pic="0" data-label="Рабочее место" aria-label="Увеличить фото. Маникюрный стол в студии Holly Bay" aria-describedby="photo-tip"><img src="assets/desk.jpg" alt="Маникюрный стол в студии Holly Bay" loading="lazy" draggable="false"></button>
-    <img class="silver-star" src="assets/star.webp" alt="">
+    <button type="button" class="desk" data-pic aria-pressed="false" aria-label="Увеличить фото. Маникюрный стол в студии Holly Bay" aria-describedby="photo-tip"><img src="assets/desk.jpg" alt="Маникюрный стол в студии Holly Bay" loading="lazy" draggable="false"></button>
+    <button type="button" class="silver-star" aria-label="Переместить звёздочку" aria-describedby="photo-tip"><img src="assets/star.webp" alt="" draggable="false"></button>
   </div>
   <div class="visit-copy">
     <h2 id="studio-title">Жду вас в студии Holly Bay</h2>
@@ -91,15 +91,10 @@
     <div class="go"><a class="button" href="https://t.me/vjoffe" target="_blank" rel="noopener noreferrer">Записаться</a></div>
   </div>
   <div class="studio-pics">
-    <button type="button" class="lobby" data-pic="1" data-label="Ресепшен" aria-label="Увеличить фото. Ресепшен студии Holly Bay" aria-describedby="photo-tip"><img src="assets/lobby.jpg" alt="Ресепшен студии Holly Bay" loading="lazy" draggable="false"></button>
+    <button type="button" class="lobby" data-pic aria-pressed="false" aria-label="Увеличить фото. Ресепшен студии Holly Bay" aria-describedby="photo-tip"><img src="assets/lobby.jpg" alt="Ресепшен студии Holly Bay" loading="lazy" draggable="false"></button>
   </div>
 </section>
-<span id="photo-tip" hidden>Перетащите фото или переместите его стрелками. Клавиша Home вернёт фото на место.</span>
-<dialog class="visit-gallery" aria-label="Фотографии студии">
-  <button type="button" class="v-close" aria-label="Закрыть">×</button>
-  <img alt="">
-  <div><button type="button" aria-label="Предыдущее фото">‹</button><span aria-live="polite"></span><button type="button" aria-label="Следующее фото">›</button></div>
-</dialog>
+<span id="photo-tip" hidden>Перетащите мышью или пальцем, либо используйте стрелки. Клавиша Home вернёт на место.</span>
 <footer>
 <div class="brandBig"><img src="assets/footer-logo.webp" alt="Joffe Nails"><img class="jewel1" src="assets/star.webp" alt=""></div></footer>
 </div>
