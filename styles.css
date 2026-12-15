@@ -745,6 +745,8 @@ body[data-scene="8"] main #studio .go a.button{font-size:clamp(15px,1.34cqw,24px
 .studio-pics .desk{width:20.3cqw;--tilt:-9deg}
 .studio-pics .silver-star{position:absolute;width:max(40px,6.6cqw);top:calc(50% - 15.5cqw);right:calc(50% - 12cqw);transform:rotate(13deg);filter:drop-shadow(0 .2em .25em #26206352);z-index:3}
 .studio-pics button.moving{z-index:4;cursor:grabbing}
+.fixed-prints .studio-pics button{touch-action:manipulation;cursor:zoom-in}
+.fixed-prints .studio-pics .silver-star{pointer-events:none;opacity:1}
 .studio-pics [data-pic].moving{box-shadow:0 1cqw 2cqw #19134a38}
 .studio-pics [aria-pressed=true]{
  z-index:5;cursor:zoom-out;

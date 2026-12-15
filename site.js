@@ -2,6 +2,7 @@ const images=["assets/nails-01.jpg","assets/nails-02.jpg","assets/nails-03.jpg",
 q('#self').setAttribute('href',person);q('#pendant').setAttribute('href',person)
 const studio = document.getElementById('studio')
 const pieces = studio.querySelectorAll('.studio-pics button')
+const fixedStudio = matchMedia('(max-width: 740px), (hover: none) and (pointer: coarse)')
 let enlarged = null
 
 function shrinkPhoto() {
@@ -38,6 +39,18 @@ document.addEventListener('focusin', dismissOutside)
 document.addEventListener('keydown', e => { if (e.key === 'Escape') shrinkPhoto() })
 window.addEventListener('resize', shrinkPhoto)
 window.addEventListener('scroll', shrinkPhoto, {passive:true})
+
+function updateStudioMode() {
+  const fixed = fixedStudio.matches
+  studio.classList.toggle('fixed-prints', fixed)
+  studio.querySelector('.silver-star').disabled = fixed
+  pieces.forEach(button => {
+    if (fixed) button.removeAttribute('aria-describedby')
+    else button.setAttribute('aria-describedby', 'photo-tip')
+  })
+}
+updateStudioMode()
+fixedStudio.addEventListener('change', updateStudioMode)
 
 pieces.forEach(button => {
   const isPhoto = button.hasAttribute('data-pic')
@@ -78,6 +91,13 @@ pieces.forEach(button => {
   button.addEventListener('pointerdown', e => {
     if (!e.isPrimary || e.button !== 0 || drag) return
     moved = false
+    // Touch scrolling stays native. Observe taps without capturing the pointer.
+    if (fixedStudio.matches) {
+      if (isPhoto && e.pointerType === 'touch') {
+        drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, x, y, tapOnly: true }
+      }
+      return
+    }
     drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, x, y, limits: bounds() }
     button.setPointerCapture(e.pointerId)
   })
@@ -86,7 +106,7 @@ pieces.forEach(button => {
     const dx = e.clientX - drag.startX, dy = e.clientY - drag.startY
     if (!moved && Math.hypot(dx, dy) < 6) return
     moved = true
-    if (button === enlarged) return
+    if (drag.tapOnly || button === enlarged) return
     button.classList.add('moving')
     move(drag.x + dx, drag.y + dy, drag.limits)
   })
@@ -98,12 +118,17 @@ pieces.forEach(button => {
       moved = true // Ignore the browser's follow-up click.
     }
   })
-  button.addEventListener('lostpointercapture', e => { if (e.pointerId === drag?.id) finish(true) })
+  function cancelDrag(e) {
+    if (e.pointerId === drag?.id) finish(true)
+  }
+  button.addEventListener('pointercancel', cancelDrag)
+  button.addEventListener('lostpointercapture', cancelDrag)
   button.addEventListener('click', e => {
     if (isPhoto && (!moved || e.detail === 0)) toggleZoom(button)
     moved = false
   })
   button.addEventListener('keydown', e => {
+    if (fixedStudio.matches) return
     if (e.key === 'Escape') finish(true)
     if (button === enlarged) return
     if (e.key === 'Home') { e.preventDefault(); place(0, 0); return }
@@ -114,7 +139,13 @@ pieces.forEach(button => {
     move(x + delta[0]*16, y + delta[1]*16, bounds())
     finish(false)
   })
-  new ResizeObserver(() => { finish(true); place(0, 0) }).observe(studio)
+  function resetPosition() {
+    finish(true)
+    moved = false
+    place(0, 0)
+  }
+  fixedStudio.addEventListener('change', resetPosition)
+  new ResizeObserver(resetPosition).observe(studio)
 })
 
 const works=[
