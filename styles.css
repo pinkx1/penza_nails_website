@@ -423,9 +423,10 @@ main :is(.actions>a:last-child,.write):hover::after{opacity:.8;transform:scaleX(
  #works .filters button{padding-inline:.83em}
 }
 .portrait h1[data-v]:not([data-v="0"]) .logo{
- filter:drop-shadow(.02cqw .11cqw .04cqw #1d215a) drop-shadow(.03cqw .19cqw .03cqw #362155) drop-shadow(.18cqw .63cqw .62cqw #32176155)
+ filter:drop-shadow(.02cqw .09cqw .077cqw #1b144857) drop-shadow(.18cqw .46cqw .52cqw #20226145)
 }
 .portrait h1[data-v]:not([data-v="0"])~.flare{
+ opacity:.82;
  --w:43cqw;--x:4.5cqw;--y:10.15cqw;
  left:calc(var(--x) + var(--w) * var(--fx));top:calc(var(--y) + var(--w) * .71233 * var(--fy));
  transform:translate(-50%,-50%);font-size:calc(var(--w) * .057);text-shadow:0 0 .14em white,0 0 .35em #c9f2ff;pointer-events:none
@@ -435,7 +436,7 @@ main :is(.actions>a:last-child,.write):hover::after{opacity:.8;transform:scaleX(
 .portrait h1[data-v]:not([data-v="0"])~.f2{font-size:calc(var(--w) * .036)}
 @media(max-width:740px){
  .portrait h1[data-v]:not([data-v="0"])~.flare{--x:2cqw;--y:81cqw;--w:74cqw}
- .portrait h1[data-v]:not([data-v="0"]) .logo{left:2cqw;width:74cqw;top:81cqw;filter:drop-shadow(.1cqw .31cqw .08cqw #1d215a) drop-shadow(.15cqw .37cqw .08cqw #342548) drop-shadow(0 0 1.5cqw #ebeeff) drop-shadow(.4cqw 1cqw .87cqw #32176166)}
+ .portrait h1[data-v]:not([data-v="0"]) .logo{left:2cqw;width:74cqw;top:81cqw}
 }
 
 .portrait{--p0:.21;--p1:.16;--p2:.66;--p3:.70}
