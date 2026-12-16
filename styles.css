@@ -583,10 +583,11 @@ body[data-scene="8"] main :is(.actions,.bio,.go,.threecol,.head9) a:is(.button,.
  background:var(--pen);color:#fff;box-shadow:none;transform:none;border:1px solid transparent;transition:background-color .18s,transform .18s
 }
 body[data-scene="8"] main #prices .threecol a.book{
- background:var(--pen);color:#fff;border:1px solid #eef2ff99;padding:0 1.25em
+ background:#edf2ff;color:var(--pen);border:0;padding:0 1.25em
 }
 body main :is(.actions,.bio,.go,.threecol) .pane,body main #works .filters .pane{display:none}
-body[data-scene="8"] main :is(.actions,.bio,.go,.threecol,.head9) a:is(.button,.book):hover,body[data-scene="8"] main #prices .threecol a.book:hover{background:#222b83;transform:translateY(-1px);color:white}
+body[data-scene="8"] main :is(.actions,.bio,.go,.threecol,.head9) a:is(.button,.book):hover{background:#222b83;transform:translateY(-1px);color:white}
+body[data-scene="8"] main #prices .threecol a.book:hover{background:white;color:var(--pen)}
 body[data-scene="8"] main :is(.actions,.bio,.go,.threecol,.head9) a:is(.button,.book):active{transform:scale(.98)}
 body[data-scene="8"] #works .filters button{color:#12175f;background:#d8dff9;box-shadow:none;font-weight:400;transform:none}
 body[data-scene="8"] #works .filters button[aria-pressed=true]{background:#12175f;color:#fff;box-shadow:none}
