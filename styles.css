@@ -19,7 +19,10 @@ header .button{padding:.78cqw 1.45cqw;border:1px solid currentColor;background:#
 
 
 .orb{position:absolute;z-index:3;pointer-events:none}.orb-a{left:91%;top:71%;width:6%}.orb-b{left:95%;top:68%;width:2.6%}.orb-c{left:46%;top:20%;width:2.2%}.orb-d{left:51.3%;top:14%;width:4.2%}
-.face{width:48.6cqw;position:absolute;right:4.6cqw;top:8.1cqw;filter:drop-shadow(.08cqw .13cqw .04cqw #3a154f) drop-shadow(.2cqw 1.6cqw 1.8cqw #16063566)}
+.orb,.banner .drop{filter:drop-shadow(.09cqw .28cqw .27cqw #19226136)}
+.orb-b,.orb-d{transform:rotate(-17deg)}
+.orb-c{transform:rotate(12deg)}
+.face{width:48.6cqw;position:absolute;right:4.6cqw;top:8.1cqw;filter:drop-shadow(.04cqw .11cqw .12cqw #1b14484a) drop-shadow(.23cqw 1.13cqw 1.26cqw #20226145)}
 .face svg{width:100%;display:block}
 .face .edge{position:absolute;inset:0;width:100%;height:100%}
 .spark{position:absolute;z-index:2;filter:drop-shadow(.1cqw .35cqw .5cqw #11053363)}
