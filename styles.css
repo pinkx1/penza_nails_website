@@ -709,9 +709,9 @@ body[data-scene="8"] main #works[data-theme=blue] .filters button[aria-pressed=f
  body[data-scene="8"] main #works[data-theme=blue] .indexTitle{padding-top:3cqw}
  }
 body[data-scene="8"] main header.head9{
- --button-size:clamp(13px,1.16cqw,18px);--line:clamp(35px,2.9cqw,44px);--star:calc(1.42 * var(--line));
+ --header-size:clamp(15px,1.25cqw,20px);--line:clamp(35px,2.9cqw,44px);--star:calc(1.42 * var(--line));
  height:clamp(58px,5.65cqw,88px);left:4cqw;width:92cqw;display:flex;align-items:center;
- font:400 clamp(13px,1.1cqw,17px)/1.2 Onest,sans-serif;letter-spacing:-.016em
+ font:400 var(--header-size)/1.2 Onest,sans-serif;letter-spacing:-.016em
 }
 body main header.head9 .floating{
  --star-size:var(--star);height:var(--line);margin-left:calc(.33 * var(--star));
@@ -720,14 +720,14 @@ body main header.head9 .floating{
 body main header.head9 .sign{transform:translate(-33%,-50%)}
 body main header.head9 nav{display:flex;align-items:center;height:100%;gap:1.82em}
 body main header.head9 nav a{display:inline-flex;align-items:center;height:100%;min-height:44px;padding:0;line-height:1.2;text-decoration:none}
-body[data-scene="8"] main header.head9>a.button{font-size:var(--button-size);height:var(--line);min-height:var(--line);padding:0 1.25em}
+body[data-scene="8"] main header.head9>a.button{font-size:var(--header-size);height:var(--line);min-height:var(--line);padding:0 1.25em}
 @media(max-width:740px){
  body[data-scene="8"] main header.head9{
-  --button-size:clamp(11px,3.1cqw,16px);--line:clamp(33px,9cqw,42px);--star:calc(1.3 * var(--line));
+  --header-size:clamp(11.25px,3.48cqw,18px);--line:clamp(33px,9cqw,42px);--star:calc(1.3 * var(--line));
   height:clamp(51px,14.2cqw,76px);left:3.5cqw;width:93cqw;gap:2cqw;
  }
  body main header.head9 .floating{padding:0 3cqw 0 calc(.67 * var(--star) + 1.1cqw)}
- body main header.head9 nav{font-size:clamp(10.75px,3.06cqw,16px);gap:0;justify-content:space-between}
+ body main header.head9 nav{font-size:inherit;gap:0;justify-content:space-between}
  body[data-scene="8"] main header.head9>a.button{padding:0 .9em}
 }
 @media(max-width:350px){
